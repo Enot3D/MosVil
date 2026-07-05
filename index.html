@@ -2,8 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0f0f1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=yes">
     <title>Автоэксперт — Профессиональный подбор автомобилей</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
@@ -1140,24 +1145,216 @@
             margin-bottom: 25px;
         }
 
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 992px) {
+        /* ===== MOBILE OPTIMIZATIONS ===== */
+        /* Touch-friendly defaults */
+        button, a, input, select, textarea, [onclick] {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Momentum scrolling for iOS */
+        html {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Prevent text size increase on orientation change */
+        html {
+            text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        /* Safe area for notched devices */
+        @supports (padding: env(safe-area-inset-bottom)) {
+            .hero, section, footer {
+                padding-left: calc(20px + env(safe-area-inset-left));
+                padding-right: calc(20px + env(safe-area-inset-right));
+            }
+
+            nav {
+                padding-top: env(safe-area-inset-top);
+            }
+
+            footer {
+                padding-bottom: calc(30px + env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Hamburger menu animation */
+        .mobile-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .mobile-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Touch feedback */
+        .btn-primary:active,
+        .btn-secondary:active,
+        .filter-btn:active,
+        .car-price-btn:active,
+        .advantage-card:active,
+        .car-card:active,
+        .story-card:active,
+        .faq-question:active,
+        .form-submit:active {
+            transform: scale(0.97);
+        }
+
+        /* Horizontal scroll for filters on mobile */
+        .catalog-filters {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 10px;
+            margin-left: -20px;
+            margin-right: -20px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .catalog-filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            flex-shrink: 0;
+        }
+
+        /* Better form inputs for mobile */
+        input, select, textarea {
+            font-size: 16px !important;
+            /* Prevents zoom on iOS */
+        }
+
+        input[type="tel"] {
+            letter-spacing: 0.5px;
+        }
+
+        /* Disable double-tap to zoom on buttons */
+        button {
+            touch-action: manipulation;
+        }
+
+        /* ===== RESPONSIVE - TABLET ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                gap: 50px;
+            }
+
+            .hero-car {
+                font-size: 140px;
+            }
+
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-timeline {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ===== RESPONSIVE - MOBILE ===== */
+        @media (max-width: 768px) {
+            /* Navigation */
+            .nav-container {
+                padding: 0 15px;
+                height: 60px;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 15, 26, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 15px;
+                gap: 8px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                max-height: calc(100vh - 60px);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                display: flex;
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 14px 20px;
+                border-radius: 12px;
+                font-size: 1rem;
+                transition: background 0.2s;
+            }
+
+            .nav-links a:hover {
+                background: rgba(255,107,53,0.1);
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-cta {
+                margin-top: 10px;
+                text-align: center;
+                padding: 14px 20px !important;
+            }
+
+            .mobile-menu {
+                display: flex;
+                padding: 10px;
+                min-width: 44px;
+                min-height: 44px;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mobile-menu span {
+                width: 22px;
+                height: 2px;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 80px 15px 40px;
+                min-height: auto;
+            }
+
             .hero-container {
                 grid-template-columns: 1fr;
                 text-align: center;
-                gap: 40px;
-            }
-
-            .hero-desc {
-                margin: 0 auto 40px;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-stats {
-                justify-content: center;
+                gap: 30px;
             }
 
             .hero-visual {
@@ -1165,68 +1362,510 @@
             }
 
             .hero-car {
-                font-size: 120px;
+                font-size: 100px;
             }
 
-            .contact-container {
-                grid-template-columns: 1fr;
+            .hero-glow {
+                width: 250px;
+                height: 250px;
             }
 
-            .footer-container {
-                grid-template-columns: 1fr 1fr;
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 6px 14px;
             }
-        }
 
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: rgba(15, 15, 26, 0.98);
+            .hero h1 {
+                font-size: 1.9rem;
+                line-height: 1.2;
+            }
+
+            .hero-desc {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            .hero-buttons {
                 flex-direction: column;
-                padding: 20px 30px;
-                gap: 20px;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
+                gap: 12px;
             }
 
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu {
-                display: flex;
+            .hero-buttons a {
+                width: 100%;
+                text-align: center;
+                padding: 16px 30px;
             }
 
             .hero-stats {
-                flex-direction: column;
+                flex-direction: row;
+                justify-content: space-around;
+                gap: 15px;
+                padding-top: 30px;
+                margin-top: 30px;
+            }
+
+            .hero-stat-value {
+                font-size: 1.5rem;
+            }
+
+            .hero-stat-label {
+                font-size: 0.75rem;
+            }
+
+            /* Sections */
+            section {
+                padding: 50px 15px;
+            }
+
+            .section-header {
+                margin-bottom: 35px;
+            }
+
+            .section-header h2 {
+                font-size: 1.6rem;
+                margin-bottom: 10px;
+            }
+
+            .section-header p {
+                font-size: 0.95rem;
+            }
+
+            /* Advantages */
+            .advantages-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .advantage-card {
+                padding: 25px 20px;
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                text-align: left;
+            }
+
+            .advantage-icon {
+                width: 60px;
+                height: 60px;
+                min-width: 60px;
+                font-size: 2rem;
+                margin: 0;
+                border-radius: 16px;
+            }
+
+            .advantage-card h3 {
+                font-size: 1.05rem;
+                margin-bottom: 5px;
+            }
+
+            .advantage-card p {
+                font-size: 0.85rem;
+                margin: 0;
+            }
+
+            /* Catalog */
+            .catalog-grid {
+                grid-template-columns: 1fr;
                 gap: 20px;
             }
 
+            .car-card {
+                border-radius: 16px;
+            }
+
+            .car-image {
+                height: 160px;
+                font-size: 4rem;
+            }
+
+            .car-info {
+                padding: 20px;
+            }
+
+            .car-info h3 {
+                font-size: 1.15rem;
+            }
+
+            .car-specs {
+                gap: 10px;
+            }
+
+            .car-spec {
+                padding: 10px 6px;
+            }
+
+            .car-spec-value {
+                font-size: 0.95rem;
+            }
+
+            .car-spec-label {
+                font-size: 0.7rem;
+            }
+
+            .car-price-value {
+                font-size: 1.2rem;
+            }
+
+            .car-price-btn {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+
+            /* Process */
+            .process-timeline {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .process-step {
+                display: flex;
+                align-items: flex-start;
+                gap: 20px;
+                text-align: left;
+            }
+
+            .step-number {
+                width: 50px;
+                height: 50px;
+                min-width: 50px;
+                font-size: 1.4rem;
+                margin: 0;
+            }
+
+            .process-step h3 {
+                font-size: 1.05rem;
+                margin-bottom: 5px;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+            /* Stories */
+            .stories-slider {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .story-card {
+                padding: 25px 20px;
+                border-radius: 16px;
+            }
+
+            .story-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+
+            .story-author h4 {
+                font-size: 1rem;
+            }
+
+            .story-car {
+                padding: 12px 15px;
+                border-radius: 10px;
+                flex-wrap: wrap;
+            }
+
+            .story-car-price {
+                margin-left: 0;
+                width: 100%;
+                margin-top: 5px;
+            }
+
+            .story-text {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+
+            .story-result {
+                gap: 10px;
+            }
+
+            .story-result-item {
+                padding: 10px 8px;
+            }
+
+            .story-result-value {
+                font-size: 1.1rem;
+            }
+
+            /* Calculator */
             .calc-container {
-                padding: 30px 20px;
+                padding: 25px 18px;
+                border-radius: 20px;
+            }
+
+            .calc-result {
+                padding: 25px 15px;
+                margin-bottom: 25px;
+            }
+
+            .calc-result-label {
+                font-size: 0.95rem;
+            }
+
+            .calc-inputs {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .calc-input-group input,
+            .calc-input-group select {
+                padding: 14px 16px;
+            }
+
+            .calc-breakdown h4 {
+                font-size: 0.95rem;
+            }
+
+            .calc-breakdown-item {
+                padding: 10px 0;
+            }
+
+            .calc-breakdown-label {
+                font-size: 0.85rem;
+            }
+
+            .calc-breakdown-value {
+                font-size: 0.95rem;
+            }
+
+            /* FAQ */
+            .faq-question {
+                padding: 18px 20px;
+            }
+
+            .faq-question h4 {
+                font-size: 0.95rem;
+                line-height: 1.4;
+            }
+
+            .faq-icon {
+                font-size: 1.3rem;
+                min-width: 24px;
+                text-align: center;
+            }
+
+            .faq-answer-content {
+                padding: 0 20px 20px;
+                font-size: 0.9rem;
+            }
+
+            /* Contact */
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-info h3 {
+                font-size: 1.4rem;
+            }
+
+            .contact-info p {
+                font-size: 0.95rem;
+            }
+
+            .contact-item {
+                gap: 12px;
+            }
+
+            .contact-item-icon {
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                font-size: 1.2rem;
+            }
+
+            .contact-item-text strong {
+                font-size: 0.95rem;
+            }
+
+            .contact-form {
+                padding: 25px 20px;
+                border-radius: 16px;
+            }
+
+            .form-group {
+                margin-bottom: 18px;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+                margin-bottom: 6px;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 14px 16px;
+                border-radius: 10px;
+            }
+
+            .form-group textarea {
+                min-height: 100px;
+            }
+
+            .form-submit {
+                padding: 15px;
+                border-radius: 10px;
+                font-size: 1rem;
+            }
+
+            /* Footer */
+            footer {
+                padding: 40px 15px 25px;
             }
 
             .footer-container {
                 grid-template-columns: 1fr;
+                gap: 30px;
                 text-align: center;
+            }
+
+            .footer-brand .logo {
+                font-size: 1.5rem;
+            }
+
+            .footer-brand p {
+                font-size: 0.9rem;
             }
 
             .footer-social {
                 justify-content: center;
             }
 
-            section {
-                padding: 70px 20px;
+            .footer-social a {
+                width: 44px;
+                height: 44px;
             }
 
-            .catalog-grid {
-                grid-template-columns: 1fr;
+            .footer-column h4 {
+                font-size: 1rem;
+                margin-bottom: 15px;
             }
 
-            .stories-slider {
-                grid-template-columns: 1fr;
+            .footer-column ul li {
+                margin-bottom: 10px;
+            }
+
+            .footer-column ul li a {
+                font-size: 0.9rem;
+            }
+
+            .footer-bottom {
+                margin-top: 30px;
+                padding-top: 20px;
+                font-size: 0.8rem;
+            }
+
+            /* Modal */
+            .modal {
+                padding: 15px;
+                align-items: flex-end;
+            }
+
+            .modal-content {
+                padding: 30px 25px;
+                border-radius: 20px 20px 0 0;
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+
+            .modal h3 {
+                font-size: 1.3rem;
+            }
+
+            .modal-close {
+                top: 15px;
+                right: 15px;
+                width: 36px;
+                height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ===== RESPONSIVE - SMALL MOBILE ===== */
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-stat-value {
+                font-size: 1.3rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .advantage-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .process-step {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .step-number {
+                margin-bottom: 10px;
+            }
+
+            .story-car {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .story-car-price {
+                margin-left: 0;
+            }
+        }
+
+        /* ===== LANDSCAPE MOBILE ===== */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding-top: 70px;
+            }
+
+            .hero-container {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .hero-visual {
+                order: 0;
+            }
+
+            .hero-car {
+                font-size: 80px;
+            }
+
+            .hero-glow {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* ===== RETINA / HIGH DPI ===== */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .advantage-card,
+            .car-card,
+            .story-card,
+            .contact-form,
+            .calc-container {
+                border-width: 0.5px;
             }
         }
     </style>
@@ -1244,7 +1883,7 @@
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact" class="nav-cta">Оставить заявку</a></li>
             </ul>
-            <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <div class="mobile-menu" id="mobileMenuBtn">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -1586,6 +2225,53 @@
         </div>
     </div>
 
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <style>
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 46px;
+                height: 46px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+
     <script>
         // ===== DATA =====
         const carsData = [
@@ -1870,10 +2556,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function toggleMobileMenu() {
-            document.getElementById('navLinks').classList.toggle('active');
-        }
-
         // ===== CALCULATOR =====
         function updateCalculator() {
             const budget = parseInt(document.getElementById('calcBudget').value) || 1500000;
@@ -1938,11 +2620,52 @@
         // ===== NAV SCROLL =====
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
             if (window.scrollY > 50) {
                 nav.classList.add('scrolled');
             } else {
                 nav.classList.remove('scrolled');
             }
+
+            // Show/hide scroll to top button
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Close mobile menu on outside click
+        document.addEventListener('click', (e) => {
+            const nav = document.getElementById('navLinks');
+            const menuBtn = document.querySelector('.mobile-menu');
+            if (nav.classList.contains('active') && 
+                !nav.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                nav.classList.remove('active');
+                menuBtn.classList.remove('active');
+            }
+        });
+
+        // Prevent body scroll when menu is open
+        const navLinks = document.getElementById('navLinks');
+        const menuBtn = document.querySelector('.mobile-menu');
+
+        const toggleMenu = () => {
+            navLinks.classList.toggle('active');
+            menuBtn.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        };
+
+        menuBtn.removeEventListener('click', toggleMobileMenu);
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Prevent form zoom on iOS
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.style.fontSize = '16px';
+            });
         });
 
         // ===== FORM SUBMIT =====
@@ -1972,11 +2695,45 @@
             }
         });
 
-        // Close mobile menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
+        // ===== MOBILE MENU =====
+        const navLinks = document.getElementById('navLinks');
+        const menuBtn = document.getElementById('mobileMenuBtn');
+
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+            menuBtn.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
-                document.getElementById('navLinks').classList.remove('active');
+                navLinks.classList.remove('active');
+                menuBtn.classList.remove('active');
+                document.body.style.overflow = '';
             });
+        });
+
+        // Close menu on outside click
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('active') && 
+                !navLinks.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+                menuBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close menu on resize to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navLinks.classList.remove('active');
+                menuBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
         });
     </script>
 </body>
