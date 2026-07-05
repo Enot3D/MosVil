@@ -2556,6 +2556,82 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // ===== NAV SCROLL =====
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Show/hide scroll to top button
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const navLinks = document.getElementById('navLinks');
+        const menuBtn = document.getElementById('mobileMenuBtn');
+
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+            menuBtn.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Close menu on outside click
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('active') && 
+                !navLinks.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+                menuBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close menu on resize to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navLinks.classList.remove('active');
+                menuBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Prevent form zoom on iOS
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.style.fontSize = '16px';
+            });
+        });
+
+        // ===== FORM SUBMIT =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('modalTitle').textContent = 'Заявка отправлена!';
+            document.getElementById('modalText').textContent = 'Мы перезвоним вам в течение 15 минут';
+            document.getElementById('modal').classList.add('active');
+            e.target.reset();
+        });
+
         // ===== CALCULATOR =====
         function updateCalculator() {
             const budget = parseInt(document.getElementById('calcBudget').value) || 1500000;
@@ -2608,6 +2684,11 @@
             return num.toLocaleString('ru-RU');
         }
 
+        // Calculator event listeners
+        document.getElementById('calcBudget').addEventListener('input', updateCalculator);
+        document.getElementById('calcClass').addEventListener('change', updateCalculator);
+        document.getElementById('calcYear').addEventListener('change', updateCalculator);
+
         // ===== FILTERS =====
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2616,71 +2697,6 @@
                 renderCars(btn.dataset.filter);
             });
         });
-
-        // ===== NAV SCROLL =====
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            const scrollTop = document.getElementById('scrollTop');
-            
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-
-            // Show/hide scroll to top button
-            if (window.scrollY > 500) {
-                scrollTop.classList.add('visible');
-            } else {
-                scrollTop.classList.remove('visible');
-            }
-        });
-
-        // Close mobile menu on outside click
-        document.addEventListener('click', (e) => {
-            const nav = document.getElementById('navLinks');
-            const menuBtn = document.querySelector('.mobile-menu');
-            if (nav.classList.contains('active') && 
-                !nav.contains(e.target) && 
-                !menuBtn.contains(e.target)) {
-                nav.classList.remove('active');
-                menuBtn.classList.remove('active');
-            }
-        });
-
-        // Prevent body scroll when menu is open
-        const navLinks = document.getElementById('navLinks');
-        const menuBtn = document.querySelector('.mobile-menu');
-
-        const toggleMenu = () => {
-            navLinks.classList.toggle('active');
-            menuBtn.classList.toggle('active');
-            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
-        };
-
-        menuBtn.removeEventListener('click', toggleMobileMenu);
-        menuBtn.addEventListener('click', toggleMenu);
-
-        // Prevent form zoom on iOS
-        document.querySelectorAll('input, select, textarea').forEach(el => {
-            el.addEventListener('focus', () => {
-                el.style.fontSize = '16px';
-            });
-        });
-
-        // ===== FORM SUBMIT =====
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            document.getElementById('modalTitle').textContent = 'Заявка отправлена!';
-            document.getElementById('modalText').textContent = 'Мы перезвоним вам в течение 15 минут';
-            document.getElementById('modal').classList.add('active');
-            e.target.reset();
-        });
-
-        // ===== CALCULATOR LISTENERS =====
-        document.getElementById('calcBudget').addEventListener('input', updateCalculator);
-        document.getElementById('calcClass').addEventListener('change', updateCalculator);
-        document.getElementById('calcYear').addEventListener('change', updateCalculator);
 
         // ===== INIT =====
         renderCars();
@@ -2692,47 +2708,6 @@
         document.getElementById('modal').addEventListener('click', (e) => {
             if (e.target === document.getElementById('modal')) {
                 closeModal();
-            }
-        });
-
-        // ===== MOBILE MENU =====
-        const navLinks = document.getElementById('navLinks');
-        const menuBtn = document.getElementById('mobileMenuBtn');
-
-        function toggleMobileMenu() {
-            navLinks.classList.toggle('active');
-            menuBtn.classList.toggle('active');
-            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
-        }
-
-        menuBtn.addEventListener('click', toggleMobileMenu);
-
-        // Close menu on link click
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-                document.body.style.overflow = '';
-            });
-        });
-
-        // Close menu on outside click
-        document.addEventListener('click', (e) => {
-            if (navLinks.classList.contains('active') && 
-                !navLinks.contains(e.target) && 
-                !menuBtn.contains(e.target)) {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        });
-
-        // Close menu on resize to desktop
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 768) {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-                document.body.style.overflow = '';
             }
         });
     </script>
