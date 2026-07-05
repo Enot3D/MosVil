@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автоэксперт — Профессиональный подбор автомобилей</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e55a2b;
+            --secondary: #1a1a2e;
+            --accent: #16213e;
+            --light: #f8f9fa;
+            --dark: #0f0f1a;
+            --gradient: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            --shadow: 0 20px 60px rgba(0,0,0,0.3);
+            --card-bg: #1e1e30;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 15, 26, 0.98);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600 !important;
+            -webkit-text-fill-color: white !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 30px 60px;
+            position: relative;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,107,53,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(22,33,62,0.5) 0%, transparent 50%),
+                        var(--dark);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,107,53,0.15);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: #a0a0a0;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 14px 38px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(255,107,53,0.1);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-car {
+            font-size: 180px;
+            filter: drop-shadow(0 30px 60px rgba(255,107,53,0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--gradient);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 100px 30px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: #888;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== ADVANTAGES ===== */
+        .advantages {
+            background: var(--secondary);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .advantage-card {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(255,107,53,0.2);
+        }
+
+        .advantage-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,107,53,0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+
+        .advantage-card:hover .advantage-icon {
+            background: var(--gradient);
+            transform: scale(1.1);
+        }
+
+        .advantage-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .advantage-card p {
+            color: #888;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CATALOG ===== */
+        .catalog {
+            background: var(--dark);
+        }
+
+        .catalog-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            color: #a0a0a0;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .car-image {
+            height: 200px;
+            background: linear-gradient(135deg, #2a2a40 0%, #1a1a2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, var(--card-bg), transparent);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gradient);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .car-info .car-subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .car-spec {
+            text-align: center;
+            padding: 12px 8px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+        }
+
+        .car-spec-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .car-spec-label {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        .car-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .car-price-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .car-price-btn {
+            background: rgba(255,107,53,0.15);
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .car-price-btn:hover {
+            background: var(--gradient);
+            color: white;
+        }
+
+        /* ===== PROCESS ===== */
+        .process {
+            background: var(--secondary);
+        }
+
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .process-step p {
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* ===== STORIES ===== */
+        .stories {
+            background: var(--dark);
+        }
+
+        .stories-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .story-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .story-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .story-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .story-author h4 {
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+
+        .story-author span {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .story-car {
+            background: rgba(255,107,53,0.1);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .story-car-icon {
+            font-size: 1.5rem;
+        }
+
+        .story-car-name {
+            font-weight: 600;
+        }
+
+        .story-car-price {
+            margin-left: auto;
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .story-text {
+            color: #a0a0a0;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .story-result {
+            display: flex;
+            gap: 20px;
+        }
+
+        .story-result-item {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background: rgba(40,167,69,0.1);
+            border-radius: 10px;
+        }
+
+        .story-result-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .story-result-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        /* ===== CALCULATOR ===== */
+        .calculator {
+            background: var(--secondary);
+        }
+
+        .calc-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--dark);
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .calc-result {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.1) 0%, rgba(247,147,30,0.05) 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .calc-result-label {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .calc-result-value {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .calc-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .calc-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .calc-input-group label {
+            font-weight: 500;
+            color: #ccc;
+        }
+
+        .calc-input-group input,
+        .calc-input-group select {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .calc-input-group input:focus,
+        .calc-input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .calc-input-group select option {
+            background: var(--dark);
+        }
+
+        .calc-breakdown {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .calc-breakdown h4 {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .calc-breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .calc-breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .calc-breakdown-label {
+            color: #888;
+        }
+
+        .calc-breakdown-value {
+            font-weight: 600;
+            color: #28a745;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            background: var(--dark);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255,107,53,0.05);
+        }
+
+        .faq-question h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-content {
+            padding: 0 30px 25px;
+            color: #888;
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: var(--secondary);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,107,53,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .contact-item-text span {
+            display: block;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .contact-item-text strong {
+            font-size: 1.05rem;
+        }
+
+        .contact-form {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ccc;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 60px 30px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--secondary);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: white;
+        }
+
+        .modal h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-desc {
+                margin: 0 auto 40px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-car {
+                font-size: 120px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 15, 26, 0.98);
+                flex-direction: column;
+                padding: 20px 30px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .calc-container {
+                padding: 30px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            section {
+                padding: 70px 20px;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stories-slider {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToTop()">Автоэксперт</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#process">Как работаем</a></li>
+                <li><a href="#stories">Истории</a></li>
+                <li><a href="#calculator">Калькулятор</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact" class="nav-cta">Оставить заявку</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">🏆 #1 сервис подбора авто</div>
+                <h1>Найдём идеальное авто <span>без вашего участия</span></h1>
+                <p class="hero-desc">Профессиональный подбор автомобилей с полной проверкой истории, технического состояния и юридической чистоты. Экономим ваше время и деньги.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Начать подбор</a>
+                    <a href="#catalog" class="btn-secondary">Смотреть каталог</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">500+</div>
+                        <div class="hero-stat-label">Довольных клиентов</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">10 лет</div>
+                        <div class="hero-stat-label">Опыта работы</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">98%</div>
+                        <div class="hero-stat-label">Положительных отзывов</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-glow"></div>
+                <div class="hero-car">🚗</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="advantages" id="advantages">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему <span>выбирают нас</span></h2>
+                <p>Мы берём на себя весь процесс поиска и проверки автомобиля</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">🔍</div>
+                    <h3>150+ проверок</h3>
+                    <p>Тщательная диагностика каждого автомобиля перед покупкой</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">💰</div>
+                    <h3>Экономия до 500 тыс.</h3>
+                    <p>Средняя экономия наших клиентов при покупке авто</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">⚡</div>
+                    <h3>1-3 дня на подбор</h3>
+                    <p>Быстрый результат вместо месяцев самостоятельного поиска</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🛡️</div>
+                    <h3>Гарантия на авто</h3>
+                    <p>Предоставляем гарантию на каждый подобранный автомобиль</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">📋</div>
+                    <h3>Полная проверка</h3>
+                    <p>История ДТП, пробег, юридическая чистота, штрафы</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🤝</div>
+                    <h3>Торг с продавцом</h3>
+                    <p>Профессиональный торг снизит стоимость на 100-200 тыс.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <h2>Популярные <span>автомобили</span></h2>
+                <p>Актуальные предложения с полной проверкой</p>
+            </div>
+            <div class="catalog-filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="sedan">Седаны</button>
+                <button class="filter-btn" data-filter="suv">Внедорожники</button>
+                <button class="filter-btn" data-filter="hatchback">Хэтчбеки</button>
+                <button class="filter-btn" data-filter="minivan">Минивэны</button>
+            </div>
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Cars will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Как мы <span>работаем</span></h2>
+                <p>Простой и понятный процесс подбора автомобиля</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Оставляете заявку</h3>
+                    <p>Рассказываете о своих пожеланиях: бюджет, марка, комплектация</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Анализируем рынок</h3>
+                    <p>Находим лучшие предложения и проверяем каждое объявление</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Проверяем авто</h3>
+                    <p>Диагностика, проверка истории, юридическая чистота</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Заключаем сделку</h3>
+                    <p>Торгуемся, оформляем документы и передаём вам авто</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories -->
+    <section class="stories" id="stories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Истории <span>успешного подбора</span></h2>
+                <p>Реальные случаи из нашей практики</p>
+            </div>
+            <div class="stories-slider" id="storiesSlider">
+                <!-- Stories will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="calculator" id="calculator">
+        <div class="container">
+            <div class="section-header">
+                <h2>Калькулятор <span>экономии</span></h2>
+                <p>Рассчитайте, сколько вы сэкономите с нашим сервисом</p>
+            </div>
+            <div class="calc-container">
+                <div class="calc-result">
+                    <div class="calc-result-label">Ваша экономия</div>
+                    <div class="calc-result-value" id="calcResult">0 ₽</div>
+                </div>
+                <div class="calc-inputs">
+                    <div class="calc-input-group">
+                        <label>Бюджет на авто</label>
+                        <input type="number" id="calcBudget" placeholder="1 500 000" value="1500000">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Класс автомобиля</label>
+                        <select id="calcClass">
+                            <option value="economy">Эконом</option>
+                            <option value="medium" selected>Средний класс</option>
+                            <option value="business">Бизнес</option>
+                            <option value="premium">Премиум</option>
+                        </select>
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Год выпуска</label>
+                        <select id="calcYear">
+                            <option value="new">Новый</option>
+                            <option value="3" selected>До 3 лет</option>
+                            <option value="5">До 5 лет</option>
+                            <option value="10">До 10 лет</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-breakdown">
+                    <h4>Детализация экономии:</h4>
+                    <div class="calc-breakdown-item">
+                        <span class="calc-breakdown-label">Торг при покупке</span>
+                        <span class="calc-breakdown-value" id="calcTrade">+0 ₽</span>
+                    </div>
+                    <div class="calc-breakdown-item">
+                        <span class="calc-breakdown-label">Экономия на скрытых дефектах</span>
+                        <span class="calc-breakdown-value" id="calcDefects">+0 ₽</span>
+                    </div>
+                    <div class="calc-breakdown-item">
+                        <span class="calc-breakdown-label">Юридическая проверка</span>
+                        <span class="calc-breakdown-value" id="calcLegal">+0 ₽</span>
+                    </div>
+                    <div class="calc-breakdown-item">
+                        <span class="calc-breakdown-label">Стоимость наших услуг</span>
+                        <span class="calc-breakdown-value" style="color: #ff6b35;" id="calcService">-0 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Часто задаваемые <span>вопросы</span></h2>
+                <p>Ответы на популярные вопросы о нашем сервисе</p>
+            </div>
+            <div class="faq-list" id="faqList">
+                <!-- FAQ items will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Свяжитесь <span>с нами</span></h2>
+                <p>Оставьте заявку и мы перезвоним в течение 15 минут</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Контактная информация</h3>
+                    <p>Мы всегда на связи и готовы ответить на любые вопросы о подборе автомобиля.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📞</div>
+                            <div class="contact-item-text">
+                                <span>Телефон</span>
+                                <strong>+7 (999) 123-45-67</strong>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">💬</div>
+                            <div class="contact-item-text">
+                                <span>WhatsApp / Telegram</span>
+                                <strong>+7 (999) 123-45-67</strong>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📍</div>
+                            <div class="contact-item-text">
+                                <span>Адрес</span>
+                                <strong>г. Москва, ул. Примерная, д. 1</strong>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">⏰</div>
+                            <div class="contact-item-text">
+                                <span>Время работы</span>
+                                <strong>Ежедневно с 9:00 до 21:00</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Ваше имя</label>
+                            <input type="text" placeholder="Иван" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" placeholder="+7 (999) 123-45-67" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Желаемый бюджет</label>
+                            <input type="text" placeholder="1 500 000 ₽">
+                        </div>
+                        <div class="form-group">
+                            <label>Какое авто хотите?</label>
+                            <textarea placeholder="Расскажите о ваших пожеланиях: марка, модель, год, комплектация..."></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">Автоэксперт</div>
+                <p>Профессиональный подбор автомобилей. Экономим ваше время и деньги с 2014 года.</p>
+                <div class="footer-social">
+                    <a href="#">📱</a>
+                    <a href="#">💬</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Услуги</h4>
+                <ul>
+                    <li><a href="#">Подбор авто</a></li>
+                    <li><a href="#">Проверка авто</a></li>
+                    <li><a href="#">Трейд-ин</a></li>
+                    <li><a href="#">Кредитование</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Отзывы</a></li>
+                    <li><a href="#">Блог</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+79991234567">+7 (999) 123-45-67</a></li>
+                    <li><a href="mailto:info@autoexpert.ru">info@autoexpert.ru</a></li>
+                    <li><a href="#">г. Москва</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Автоэксперт. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modalTitle">Заявка отправлена!</h3>
+            <p id="modalText">Мы перезвоним вам в течение 15 минут</p>
+            <button class="btn-primary" onclick="closeModal()" style="width: 100%;">Отлично</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== DATA =====
+        const carsData = [
+            {
+                id: 1,
+                name: 'Toyota Camry',
+                type: 'sedan',
+                badge: 'Хит продаж',
+                year: 2023,
+                engine: '2.5L',
+                power: '181 л.с.',
+                mileage: '15 000 км',
+                price: '2 450 000',
+                emoji: '🚗'
+            },
+            {
+                id: 2,
+                name: 'Kia Sportage',
+                type: 'suv',
+                badge: 'Новинка',
+                year: 2024,
+                engine: '2.0L',
+                power: '150 л.с.',
+                mileage: '5 000 км',
+                price: '2 890 000',
+                emoji: '🚙'
+            },
+            {
+                id: 3,
+                name: 'Hyundai Tucson',
+                type: 'suv',
+                badge: 'Выгодно',
+                year: 2023,
+                engine: '2.5L',
+                power: '190 л.с.',
+                mileage: '22 000 км',
+                price: '2 650 000',
+                emoji: '🚙'
+            },
+            {
+                id: 4,
+                name: 'Kia Ceed',
+                type: 'hatchback',
+                badge: 'Экономичный',
+                year: 2023,
+                engine: '1.6L',
+                power: '123 л.с.',
+                mileage: '18 000 км',
+                price: '1 790 000',
+                emoji: '🏎️'
+            },
+            {
+                id: 5,
+                name: 'Toyota RAV4',
+                type: 'suv',
+                badge: 'Лидер продаж',
+                year: 2024,
+                engine: '2.5L',
+                power: '178 л.с.',
+                mileage: '3 000 км',
+                price: '3 150 000',
+                emoji: '🚙'
+            },
+            {
+                id: 6,
+                name: 'Hyundai Sonata',
+                type: 'sedan',
+                badge: 'Премиум',
+                year: 2023,
+                engine: '2.5L',
+                power: '180 л.с.',
+                mileage: '12 000 км',
+                price: '2 350 000',
+                emoji: '🚗'
+            },
+            {
+                id: 7,
+                name: 'Kia Carnival',
+                type: 'minivan',
+                badge: 'Для семьи',
+                year: 2023,
+                engine: '2.2L',
+                power: '200 л.с.',
+                mileage: '20 000 км',
+                price: '3 450 000',
+                emoji: '🚐'
+            },
+            {
+                id: 8,
+                name: 'Volkswagen Polo',
+                type: 'sedan',
+                badge: 'Бюджетный',
+                year: 2023,
+                engine: '1.6L',
+                power: '110 л.с.',
+                mileage: '25 000 км',
+                price: '1 350 000',
+                emoji: '🚗'
+            },
+            {
+                id: 9,
+                name: 'Hyundai i30',
+                type: 'hatchback',
+                badge: 'Стильный',
+                year: 2023,
+                engine: '1.4L',
+                power: '140 л.с.',
+                mileage: '15 000 км',
+                price: '1 650 000',
+                emoji: '🏎️'
+            }
+        ];
+
+        const storiesData = [
+            {
+                name: 'Алексей М.',
+                avatar: 'А',
+                car: 'Toyota Camry',
+                carEmoji: '🚗',
+                price: '2 450 000 ₽',
+                text: 'Долго искал Camry самостоятельно, но все варианты оказались с проблемами. Автоэксперт нашёл идеальный вариант за 2 дня и сэкономил 280 000 ₽ на торге!',
+                saved: '280 000 ₽',
+                time: '2 дня'
+            },
+            {
+                name: 'Елена К.',
+                avatar: 'Е',
+                car: 'Kia Sportage',
+                carEmoji: '🚙',
+                price: '2 650 000 ₽',
+                text: 'Хотела новый SUV, но бюджет был ограничен. Менеджер нашёл практически новый автомобиль с пробегом 5000 км за гораздо меньшую сумму. Очень довольна!',
+                saved: '350 000 ₽',
+                time: '3 дня'
+            },
+            {
+                name: 'Дмитрий В.',
+                avatar: 'Д',
+                car: 'Hyundai Tucson',
+                carEmoji: '🚙',
+                price: '2 890 000 ₽',
+                text: 'Обратился за помощью в выборе семейного авто. Профессионалы проверили 15 машин и нашли идеальную. Все документы в порядке, скрытых дефектов нет.',
+                saved: '180 000 ₽',
+                time: '1 день'
+            }
+        ];
+
+        const faqData = [
+            {
+                question: 'Сколько стоит услуга подбора?',
+                answer: 'Стоимость зависит от класса автомобиля: от 30 000 ₽ для эконом-сегмента до 80 000 ₽ для премиум-класса. В эту стоимость входит полная проверка, торги и сопровождение сделки.'
+            },
+            {
+                question: 'Как быстро вы находите авто?',
+                answer: 'В среднем подбор занимает 1-3 дня. Сроки зависят от ваших требований и ситуации на рынке. Срочные заявки обрабатываем в день обращения.'
+            },
+            {
+                question: 'Какие проверки вы проводите?',
+                answer: 'Мы проверяем: историю ДТП и ремонта, юридическую чистоту (аресты, залоги, розыск), пробег по диагностическим портам, техническое состояние на подъёмнике, комплектность и состояние кузова.'
+            },
+            {
+                question: 'Вы даёте гарантию на авто?',
+                answer: 'Да, мы предоставляем гарантию на каждый подобранный автомобиль. Срок гарантии обсуждается индивидуально и зависит от класса и состояния авто.'
+            },
+            {
+                question: 'Могу ли я присутствовать при осмотре?',
+                answer: 'Конечно! Мы приглашаем клиентов на финальный осмотр и тест-драйв. Также предоставляем подробный отчёт с фото и видео по каждому проверенному автомобилю.'
+            },
+            {
+                question: 'Что если я передумал покупать авто?',
+                answer: 'Вы можете отказаться от услуги на любом этапе. Если вы не нашли подходящий вариант, мы вернём предоплату. Наша цель — довольный клиент, а не любой продаж.'
+            }
+        ];
+
+        // ===== RENDER FUNCTIONS =====
+        function renderCars(filter = 'all') {
+            const grid = document.getElementById('catalogGrid');
+            const filteredCars = filter === 'all' 
+                ? carsData 
+                : carsData.filter(car => car.type === filter);
+            
+            grid.innerHTML = filteredCars.map(car => `
+                <div class="car-card" data-type="${car.type}">
+                    <div class="car-image">
+                        <span class="car-badge">${car.badge}</span>
+                        ${car.emoji}
+                    </div>
+                    <div class="car-info">
+                        <h3>${car.name}</h3>
+                        <p class="car-subtitle">${car.year} год</p>
+                        <div class="car-specs">
+                            <div class="car-spec">
+                                <div class="car-spec-value">${car.engine}</div>
+                                <div class="car-spec-label">Двигатель</div>
+                            </div>
+                            <div class="car-spec">
+                                <div class="car-spec-value">${car.power}</div>
+                                <div class="car-spec-label">Мощность</div>
+                            </div>
+                            <div class="car-spec">
+                                <div class="car-spec-value">${car.mileage}</div>
+                                <div class="car-spec-label">Пробег</div>
+                            </div>
+                        </div>
+                        <div class="car-price">
+                            <span class="car-price-value">${car.price} ₽</span>
+                            <button class="car-price-btn" onclick="openModal('${car.name}')">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderStories() {
+            const slider = document.getElementById('storiesSlider');
+            slider.innerHTML = storiesData.map(story => `
+                <div class="story-card">
+                    <div class="story-header">
+                        <div class="story-avatar">${story.avatar}</div>
+                        <div class="story-author">
+                            <h4>${story.name}</h4>
+                            <span>Клиент</span>
+                        </div>
+                    </div>
+                    <div class="story-car">
+                        <span class="story-car-icon">${story.carEmoji}</span>
+                        <span class="story-car-name">${story.car}</span>
+                        <span class="story-car-price">${story.price}</span>
+                    </div>
+                    <p class="story-text">${story.text}</p>
+                    <div class="story-result">
+                        <div class="story-result-item">
+                            <div class="story-result-value">${story.saved}</div>
+                            <div class="story-result-label">Экономия</div>
+                        </div>
+                        <div class="story-result-item">
+                            <div class="story-result-value">${story.time}</div>
+                            <div class="story-result-label">Срок подбора</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFAQ() {
+            const list = document.getElementById('faqList');
+            list.innerHTML = faqData.map((item, index) => `
+                <div class="faq-item" onclick="toggleFAQ(${index})">
+                    <div class="faq-question">
+                        <h4>${item.question}</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">${item.answer}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== EVENT HANDLERS =====
+        function toggleFAQ(index) {
+            const items = document.querySelectorAll('.faq-item');
+            items.forEach((item, i) => {
+                if (i === index) {
+                    item.classList.toggle('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        function openModal(carName) {
+            document.getElementById('modalTitle').textContent = `${carName}`;
+            document.getElementById('modalText').textContent = 'Оставьте заявку и мы расскажем подробнее об этом автомобиле';
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // ===== CALCULATOR =====
+        function updateCalculator() {
+            const budget = parseInt(document.getElementById('calcBudget').value) || 1500000;
+            const carClass = document.getElementById('calcClass').value;
+            const year = document.getElementById('calcYear').value;
+
+            let tradePercent, defectPercent, legalFixed, serviceFee;
+
+            switch (carClass) {
+                case 'economy':
+                    tradePercent = 0.08;
+                    defectPercent = 0.05;
+                    legalFixed = 30000;
+                    serviceFee = 30000;
+                    break;
+                case 'medium':
+                    tradePercent = 0.10;
+                    defectPercent = 0.08;
+                    legalFixed = 50000;
+                    serviceFee = 50000;
+                    break;
+                case 'business':
+                    tradePercent = 0.12;
+                    defectPercent = 0.10;
+                    legalFixed = 80000;
+                    serviceFee = 70000;
+                    break;
+                case 'premium':
+                    tradePercent = 0.15;
+                    defectPercent = 0.12;
+                    legalFixed = 120000;
+                    serviceFee = 80000;
+                    break;
+            }
+
+            const yearMultiplier = year === 'new' ? 1.2 : year === '3' ? 1 : year === '5' ? 0.8 : 0.6;
+
+            const tradeSaving = Math.round(budget * tradePercent);
+            const defectSaving = Math.round(budget * defectPercent * yearMultiplier);
+            const totalSaving = tradeSaving + defectSaving + legalFixed - serviceFee;
+
+            document.getElementById('calcResult').textContent = formatCurrency(totalSaving) + ' ₽';
+            document.getElementById('calcTrade').textContent = '+' + formatCurrency(tradeSaving) + ' ₽';
+            document.getElementById('calcDefects').textContent = '+' + formatCurrency(defectSaving) + ' ₽';
+            document.getElementById('calcLegal').textContent = '+' + formatCurrency(legalFixed) + ' ₽';
+            document.getElementById('calcService').textContent = '-' + formatCurrency(serviceFee) + ' ₽';
+        }
+
+        function formatCurrency(num) {
+            return num.toLocaleString('ru-RU');
+        }
+
+        // ===== FILTERS =====
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderCars(btn.dataset.filter);
+            });
+        });
+
+        // ===== NAV SCROLL =====
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // ===== FORM SUBMIT =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('modalTitle').textContent = 'Заявка отправлена!';
+            document.getElementById('modalText').textContent = 'Мы перезвоним вам в течение 15 минут';
+            document.getElementById('modal').classList.add('active');
+            e.target.reset();
+        });
+
+        // ===== CALCULATOR LISTENERS =====
+        document.getElementById('calcBudget').addEventListener('input', updateCalculator);
+        document.getElementById('calcClass').addEventListener('change', updateCalculator);
+        document.getElementById('calcYear').addEventListener('change', updateCalculator);
+
+        // ===== INIT =====
+        renderCars();
+        renderStories();
+        renderFAQ();
+        updateCalculator();
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modal')) {
+                closeModal();
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
